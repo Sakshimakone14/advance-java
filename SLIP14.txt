@@ -1,0 +1,25 @@
+1. Write a java program to display name and priority of a Thread.  
+package advance; 
+import java.util.*; 
+class thread11 extends Thread 
+{ 
+public void run() 
+{ 
+System.out.println(Thread.currentThread().getName()); 
+27 
+System.out.println(Thread.currentThread().getPriority()); 
+} 
+} 
+public class practical  
+{ 
+} 
+public static void main(String[] args)  
+{ 
+} 
+thread11 t1=new thread11(); 
+thread11 t2=new thread11(); 
+thread11 t3=new thread11(); 
+t1.start(); 
+t2.start(); 
+t3.start(); 
+System.out.println();

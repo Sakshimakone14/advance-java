@@ -1,0 +1,25 @@
+Slip29_2 
+ 
+import java.util.*; 
+ 
+public class slip29_2 { 
+ 
+ public static void main(String[] args)  
+ { 
+  LinkedList list=new LinkedList(); 
+  list.add("rbnb"); 
+  list.add("College"); 
+  list.add("Shrirampur"); 
+  list.add(413709); 
+  System.out.println(list); 
+  //Add element at first position 
+  list.addFirst("computer"); 
+  System.out.println(list); 
+  //Delete last element 
+  list.removeLast(); 
+  System.out.println(list); 
+  //Display the size of link list 
+  System.out.println("Length of list::"+list.size()); 
+ } 
+ 
+}

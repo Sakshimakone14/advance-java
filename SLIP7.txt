@@ -1,0 +1,144 @@
+Slip7_1 
+ 
+import java.util.Random; 
+class thread1 implements Runnable 
+{ 
+ Random r; 
+ int n; 
+ Thread t; 
+ thread1() 
+ { 
+  t=new Thread(this); 
+  t.start(); 
+ } 
+ @Override 
+ public void run() { 
+  r=new Random(); 
+  for(int i=0;i<8;i++) 
+  { 
+   n=r.nextInt(10); 
+   if(n%2==0) 
+   { 
+    thread2 t2=new thread2(n); 
+    t=new Thread(t2); 
+    t.start(); 
+   } 
+   else 
+   { 
+    thread3 t3=new thread3(n); 
+    t=new Thread(t3); 
+    t.start(); 
+   } 
+  } 
+   
+   
+   
+ } 
+  
+} 
+class thread2 implements Runnable 
+{ 
+ int n,sqr; 
+ thread2(int n) 
+ { 
+  this.n=n; 
+ } 
+ public void run() { 
+  System.out.println("Square::"+Math.pow(n, 2)); 
+ } 
+} 
+class thread3 implements Runnable 
+{ 
+ int n,cube; 
+ thread3(int n) 
+ { 
+  this.n=n; 
+ } 
+ @Override 
+ public void run() { 
+  System.out.println("cube::"+Math.pow(n, 3)); 
+ } 
+} 
+public class mutlithread  
+{ 
+ public static void main(String[] args)  
+ { 
+  new thread1(); 
+   
+  
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip7_2 
+import java.sql.*; 
+public class slip7_2 { 
+ 
+ public static void main(String[] args) { 
+   
+  try 
+  { 
+   PreparedStatement p; 
+   Class.forName("org.postgresql.Driver"); 
+   Connection 
+con=DriverManager.getConnection("jdbc:postgresql://localhost:5432/mahesh","postgres",""); 
+   String q1="create table product(pid int,pname varchar(20),price int)"; 
+   p=con.prepareStatement(q1); 
+   p.execute(); 
+   System.out.println("Table Created"); 
+   String q2="insert into product values(?,?,?)"; 
+   p=con.prepareStatement(q2); 
+   p.setInt(1,1); 
+   p.setString(2,"mouse"); 
+   p.setInt(3,400); 
+   p.executeUpdate(); 
+   p.setInt(1,2); 
+   p.setString(2,"keyboard"); 
+   p.setInt(3,1200); 
+   p.executeUpdate(); 
+   System.out.println("Record Inserted"); 
+   String q3="select * from product"; 
+   p=con.prepareStatement(q3); 
+   ResultSet rs= p.executeQuery(); 
+   System.out.println("Pid\tPname\tPrice"); 
+   while(rs.next()) 
+   { 
+   
+ System.out.println(+rs.getInt(1)+"\t"+rs.getString(2)+"\t"+rs.getInt(3)); 
+   } 
+  }catch(Exception e) 
+  { 
+   System.out.println(e); 
+  } 
+ 
+ } 
+ 
+}

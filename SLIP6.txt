@@ -1,0 +1,119 @@
+Slip6_1 
+import java.util.*; 
+public class slip6_1 { 
+ 
+ public static void main(String[] args) 
+ { 
+  Scanner sc=new Scanner(System.in); 
+  System.out.println("Enter no. of elements::"); 
+  int n=sc.nextInt(); 
+  Set<Integer> ele=new TreeSet(); 
+  System.out.println("Enter elements::"); 
+  for(int i=0;i<n;i++) 
+  { 
+   int num=sc.nextInt(); 
+   ele.add(num); 
+  } 
+  System.out.println(ele); 
+  System.out.println("Enter element to serach::"); 
+  int no=sc.nextInt(); 
+  if(ele.contains(no)) 
+  { 
+   System.out.println(no+" found"); 
+  } 
+  else 
+  { 
+   System.out.println(no+" not found"); 
+  } 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip6_2 
+ 
+import java.awt.*; 
+import java.awt.event.*; 
+import javax.swing.*; 
+ 
+public class traffic extends JFrame implements ActionListener 
+{ 
+ JRadioButton red,green,yellow; 
+ ButtonGroup group; 
+ JPanel panel; 
+ JLabel label; 
+ traffic() 
+ { 
+  setTitle("Traffic signal Light"); 
+  setSize(300, 300); 
+  setLayout(new FlowLayout()); 
+  setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+  label=new JLabel(); 
+  label.setFont(new Font("Arial",Font.BOLD ,18)); 
+  red=new JRadioButton("Red"); 
+  green=new JRadioButton("Green"); 
+  yellow=new JRadioButton("Yellow"); 
+  group=new ButtonGroup(); 
+  group.add(red); 
+  group.add(green); 
+  group.add(yellow); 
+  panel=new JPanel(); 
+  panel.add(red); 
+  panel.add(green); 
+  panel.add(yellow); 
+  add(panel); 
+  add(label); 
+  red.addActionListener(this); 
+  green.addActionListener(this); 
+  yellow.addActionListener(this); 
+  setVisible(true); 
+   
+ } 
+ @Override 
+ public void actionPerformed(ActionEvent e)  
+ { 
+  if(e.getSource()==red) 
+  { 
+   label.setText("RED"); 
+   label.setForeground(Color.red); 
+    
+  } 
+  if(e.getSource()==yellow) 
+  { 
+   label.setText("READY"); 
+   label.setForeground(Color.YELLOW); 
+    
+  } 
+  if(e.getSource()==green) 
+  { 
+   label.setText("GO"); 
+   label.setForeground(Color.GREEN); 
+    
+  } 
+   
+ } 
+ public static void main(String[] args) { 
+  new traffic(); 
+  // TODO Auto-generated method stub 
+ 
+ } 
+ 
+}

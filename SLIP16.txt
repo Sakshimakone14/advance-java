@@ -1,0 +1,98 @@
+Slip16_1 
+ 
+import java.util.TreeSet; 
+public class Slip16_1 { 
+ 
+ public static void main(String[] args) { 
+  // TODO Auto-generated method stub 
+  TreeSet<String> ts=new TreeSet<String>(); 
+  ts.add("red"); 
+  ts.add("Green"); 
+  ts.add("Yellow"); 
+  ts.add("Black"); 
+  ts.add("Blue"); 
+  System.out.println(ts); 
+   
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip16_2 
+import java.sql.*; 
+public class slip16_2 { 
+ 
+ public static void main(String[] args) { 
+  try 
+  { 
+   Connection con; 
+   Class.forName("org.postgresql.Driver"); 
+  
+ con=DriverManager.getConnection("jdbc:postgresql://localhost:5432/mahesh","postgres",""
+ ); 
+   String q="insert into teacher values(?,?,?)"; 
+   PreparedStatement pmt=con.prepareStatement(q); 
+   pmt.setInt(1, 1); 
+   pmt.setString(2, "mahesh"); 
+   pmt.setString(3,"php"); 
+   pmt.addBatch(); 
+   pmt.setInt(1, 2); 
+   pmt.setString(2, "rahul"); 
+   pmt.setString(3, "java"); 
+   pmt.addBatch(); 
+   pmt.setInt(1, 3); 
+   pmt.setString(2, "shital"); 
+   pmt.setString(3, "os"); 
+   pmt.addBatch(); 
+   pmt.setInt(1, 4); 
+   pmt.setString(2, "priyanka"); 
+   pmt.setString(3, "cpp"); 
+   pmt.addBatch(); 
+   pmt.executeBatch(); 
+   String q1="select tno,tname from teacher where subject=?"; 
+    pmt=con.prepareStatement(q1); 
+    pmt.setString(1, "java"); 
+   ResultSet rs=pmt.executeQuery(); 
+   while(rs.next()) 
+   { 
+    System.out.println(rs.getInt(1)); 
+    System.out.println(rs.getString(2)); 
+     
+   } 
+  }catch(Exception e) 
+  { 
+   System.out.println(e); 
+  } 
+ } 
+ 
+}

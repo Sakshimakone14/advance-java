@@ -1,0 +1,83 @@
+Slip4_1 
+ 
+import javax.swing.*; 
+public class text extends JFrame implements Runnable 
+{ 
+ Thread  t; 
+ JLabel l1; 
+ text() 
+ { 
+ l1=new JLabel(""); 
+ l1.setBounds(100,100,100,40); 
+ setLayout(null); 
+ add(l1); 
+ setSize(300,300); 
+ setVisible(true); 
+ t=new Thread(this); 
+ t.start(); 
+ } 
+ public void run() 
+ { 
+ try 
+ { 
+  while(true) 
+  { 
+   if(l1.getText().isEmpty()) 
+   { 
+    l1.setText("Hello Java"); 
+   } 
+   else 
+   { 
+    l1.setText(""); 
+   } 
+   Thread.sleep(100); 
+  } 
+ } 
+ catch(Exception e) 
+ { 
+  System.out.println(e); 
+ } 
+} 
+ public static void main(String[] args) { 
+  // TODO Auto-generated method stub 
+  new text(); 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+Slip4_2 
+ 
+import java.util.*; 
+public class Slip4_2 { 
+ 
+ public static void main(String[] args)  
+ { 
+  HashMap<String,String> hs=new HashMap<String, String>(); 
+  //Add a new city and its code (No duplicates) 
+  hs.put("Shrirampur", "413709"); 
+  hs.put("Rahta", "413737"); 
+  hs.put("Loni", "413736"); 
+  hs.put("pune", "123456"); 
+  hs.put("Mumbai", "110111"); 
+  System.out.println(hs); 
+  //Remove a city from the collection 
+  hs.remove("Loni"); 
+  System.out.println(hs); 
+  //Search for a city name and display the code 
+  Scanner sc=new Scanner(System.in); 
+  System.out.println("Enter city to search::"); 
+  String name=sc.next(); 
+  if(hs.containsKey(name)) 
+  { 
+   System.out.println(hs.get(name)+" found"); 
+  } 
+  else 
+  { 
+   System.out.println(hs.get(name)+" not found"); 
+  } 
+ } 
+ 
+}

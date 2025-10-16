@@ -1,0 +1,81 @@
+Slip15_1 
+ 
+class mythread extends Thread 
+{ 
+ public void run() 
+ { 
+  System.out.println("Thread Name:"+Thread.currentThread().getName()); 
+  System.out.println("Thread Priority:"+Thread.currentThread().getPriority()); 
+   
+ } 
+} 
+public class slip15_1 
+{ 
+  
+ public static void main(String[] args) 
+ { 
+  mythread t=new mythread(); 
+  t.start(); 
+  System.out.println("welcome"); 
+ 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip15_2 
+ 
+import java.io.*; 
+import jakarta.servlet.*; 
+import jakarta.servlet.annotation.WebServlet; 
+import jakarta.servlet.http.*; 
+@WebServlet("/counter") 
+public class Slip15_2 extends HttpServlet 
+{ 
+   static int i=1; 
+     public void doGet(HttpServletRequest request,HttpServletResponse response) 
+             throws IOException,ServletException 
+     { 
+         response.setContentType("text/html"); 
+         PrintWriter out=response.getWriter(); 
+         String k=String.valueOf(i); 
+         Cookie c=new Cookie("visit",k); 
+         response.addCookie(c); 
+         int j=Integer.parseInt(c.getValue()); 
+         if(j==1) 
+         { 
+             out.println("Welcome to web page "); 
+         } 
+         else         
+         { 
+             out.println("You are visited at "+i+" times"); 
+         } 
+         i++; 
+     } 
+} 

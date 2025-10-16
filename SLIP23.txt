@@ -1,0 +1,88 @@
+Slip23_1 
+ 
+import java.util.Scanner; 
+public class Slip23_1  extends Thread 
+{ 
+ public Slip23_1() { 
+  Thread t=new Thread(this); 
+  t.start(); 
+  // TODO Auto-generated constructor stub 
+ } 
+ public void run() 
+ { 
+  try 
+  { 
+   Scanner sc=new Scanner(System.in); 
+   System.out.println("Enter String"); 
+   String  name=sc.next(); 
+    
+    for(char ch:name.toCharArray()) 
+    { 
+     if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') 
+     { 
+      System.out.println(ch); 
+      Thread.sleep(3000); 
+     } 
+    } 
+   
+  }catch(Exception e) 
+  { 
+   System.out.println(e); 
+  } 
+ } 
+ public static void main(String[] args)  
+ { 
+  new Slip23_1(); 
+  
+ 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip23_2 
+ 
+import java.util.Iterator; 
+import java.util.LinkedList; 
+import java.util.ListIterator; 
+ 
+public class Slip23_2 { 
+ 
+ public static void main(String[] args)  
+ { 
+  LinkedList<String> list=new LinkedList<>(); 
+  for(String names:args) 
+  { 
+   list.add(names); 
+  } 
+  Iterator<String> i=list.iterator(); 
+  System.out.println("Student name using iterator"); 
+  while(i.hasNext()) 
+  { 
+   System.out.println(i.next()); 
+  } 
+  System.out.println("Student name using listiterator"); 
+  ListIterator<String> li=list.listIterator(list.size()); 
+  while(li.hasPrevious()) 
+  { 
+   System.out.println(li.previous()); 
+  } 
+ 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

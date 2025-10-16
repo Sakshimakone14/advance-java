@@ -1,0 +1,85 @@
+Slip26_1 
+ 
+import java.sql.Connection; 
+import java.sql.DriverManager; 
+import java.sql.PreparedStatement; 
+ 
+import javax.swing.JOptionPane; 
+ 
+public class slip26_1 { 
+ 
+ public static void main(String[] args) { 
+  // TODO Auto-generated method stub 
+  try 
+  { 
+   Connection con; 
+   PreparedStatement pmt; 
+   Class.forName("org.postgresql.Driver"); 
+  
+ con=DriverManager.getConnection("jdbc:postgresql://localhost:5432/mahesh","postgres",""
+ ); 
+   String q="delete from employee where eno=?"; 
+   pmt=con.prepareStatement(q); 
+   pmt.setInt(1, Integer.parseInt(args[0])); 
+   pmt.executeUpdate(); 
+   System.out.println("employee deleted"); 
+        
+  }catch(Exception e1) 
+  { 
+   System.out.println(e1); 
+  } 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip26_2 
+ 
+<%@ page language="java" contentType="text/html; charset=UTF-8" 
+    pageEncoding="UTF-8"%> 
+<!DOCTYPE html> 
+<html> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Insert title here</title> 
+</head> 
+<body> 
+<form > 
+<input type="text" name="number" placeholder="Enter Number"> 
+<input type="submit" value="Calculate"> 
+</form> 
+<% 
+ String no=request.getParameter("number"); 
+ if(no!=null) 
+ { 
+  int n=Integer.parseInt(no),last,first; 
+  last=n%10; 
+  while(n>=10)  
+  {   
+   n=n/10; 
+  } 
+  first=n; 
+  int sum=first+last; 
+  out.println("<h1 style=color:red;>sum:"+sum+"</h1>"); 
+   
+   
+   
+ } 
+%> 
+</body> 
+</html>

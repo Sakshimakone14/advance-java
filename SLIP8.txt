@@ -1,0 +1,97 @@
+Slip8_1 
+ 
+class thread extends Thread 
+{ 
+ String name; 
+ int n; 
+ thread(String name,int n) 
+ { 
+  this.name=name; 
+  this.n=n; 
+ } 
+ @Override 
+ public void run() 
+ { 
+  for(int i=0;i<n;i++) 
+  System.out.println(name); 
+ } 
+} 
+ 
+public class A { 
+ 
+ public static void main(String[] args)  
+ { 
+  thread t1=new thread("COVID19",10); 
+  thread t2=new thread("LOCKDOWN2020",20); 
+  thread t3=new thread("VACCINATED2021",30); 
+  t1.start(); 
+  t2.start(); 
+  t3.start(); 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip8_2 
+ 
+<%@ page language="java" contentType="text/html; charset=UTF-8" 
+    pageEncoding="UTF-8"%> 
+<!DOCTYPE html> 
+<html> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Insert title here</title> 
+<style type="text/css"> 
+ .my 
+ { 
+  color: red; 
+ } 
+</style> 
+</head> 
+ 
+<body> 
+<form action="Slip8_2.jsp"> 
+<input type="text" name="number" placeholder="Enter Number"> 
+<input type="submit" value="check"> 
+</form> 
+ 
+<% 
+ String no=request.getParameter("number"); 
+ if(no!=null) 
+ { 
+  int n=Integer.parseInt(no),f=0; 
+  
+  for(int i=2;i<n;i++) 
+  { 
+   if(n%i==0) 
+   { 
+    f=1; 
+    break; 
+   } 
+  } 
+  if(f==0) 
+   out.println("<h1 class='my'>Number is Prime</h1>"); 
+  else 
+   out.println("<h1 class='my'>Number is not Prime</h1>"); 
+ } 
+ 
+%> 
+</body> 
+</html>

@@ -1,0 +1,133 @@
+Slip21_1 
+ 
+import java.util.*; 
+public class slip21_1 { 
+ 
+ public static void main(String[] args)  
+ { 
+  LinkedList<String> list=new LinkedList<String>(); 
+  Scanner sc=new Scanner(System.in); 
+  System.out.println("Enter no. of Subjects::"); 
+  int n=sc.nextInt(); 
+  System.out.println("Enter Subjects::"); 
+  for(int i=0;i<n;i++) 
+  { 
+   String name=sc.next(); 
+   list.add(name); 
+  } 
+  System.out.println("Subjects are::"); 
+  Iterator sub=list.listIterator(); 
+  while(sub.hasNext()) 
+  { 
+   System.out.println(sub.next()); 
+  } 
+ 
+ } 
+ 
+} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Slip21_2 
+ 
+class Company  
+{ 
+ boolean chance=true; 
+ public synchronized void produce(int i) throws InterruptedException 
+ { 
+  if(!chance) 
+  { 
+   wait(); 
+  } 
+  System.out.println("Producer produce "+i+" Item"); 
+  chance=false; 
+  notify(); 
+  
+ } 
+ public synchronized void consume(int i) throws InterruptedException 
+ { 
+  if(chance) 
+  { 
+   wait(); 
+  } 
+  System.out.println("Consumer Consume "+i+" Item"); 
+  chance=true; 
+  notify(); 
+ } 
+  
+} 
+class producer extends Thread 
+{ 
+ Company c; 
+ producer(Company c) 
+ { 
+  this.c=c; 
+ } 
+ public void run() 
+ { 
+  for(int i=1;i<6;i++) 
+  { 
+   try { 
+    c.produce(i); 
+   } catch (InterruptedException e) { 
+     
+    e.printStackTrace(); 
+   } 
+  } 
+   
+ } 
+} 
+class consumer extends Thread 
+{ 
+ Company c; 
+ consumer(Company c) 
+ { 
+  this.c=c; 
+ } 
+ public void run() 
+ { 
+  for(int i=1;i<6;i++) 
+  { 
+   try { 
+    c.consume(i); 
+   } catch (InterruptedException e) { 
+     
+    e.printStackTrace(); 
+   } 
+  } 
+ } 
+} 
+public class problem { 
+ 
+ public static void main(String[] args)  
+ { 
+  Company c=new Company(); 
+  Thread t1=new producer(c); 
+  Thread t2=new consumer(c); 
+  t1.start(); 
+  t2.start(); 
+ 
+ } 
+ 
+} 
+ 

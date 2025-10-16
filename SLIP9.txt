@@ -1,0 +1,96 @@
+package advance; 
+import java.util.*; 
+public class practical  
+19 
+{ 
+public static void main(String[] args)  
+{ 
+} 
+} 
+TreeSet t=new TreeSet(); 
+t.add("red"); 
+t.add("yellow"); 
+t.add("green"); 
+t.add("orange"); 
+t.add("black"); 
+System.out.println("Colours- "+t); 
+............................................................................................................................................ 
+2. Write a java program for the following:  
+i.To create a Product(Pid, Pname, Price) table.  
+ii.Insert at least five records into the table.  
+iii. Display all the records from a table.  
+package database; 
+import java.sql.Connection; 
+import java.sql.DriverManager; 
+import java.sql.*; 
+import java.util.*; 
+public class practical 
+{ 
+ public static void main(String[] args)  
+ { 
+  try 
+  { 
+   Scanner sc=new Scanner(System.in); 
+   Class.forName("org.postgresql.Driver"); 
+      Connection con; 
+      
+con=DriverManager.getConnection("jdbc:postgresql://localhost:5432/abc","postgres",""); 
+       
+      System.out.println("success"); 
+      int ch; 
+   do 
+      { 
+       System.out.println("Enter your chioce=1:create table 2:insert 3:Display 4:Exit= 
+"); 
+       ch=sc.nextInt(); 
+       switch(ch) 
+       { 
+       /*case 1:String q="create table product(pid int,pname varchar(20),price int)"; 
+              PreparedStatement pmt=con.prepareStatement(q); 
+              pmt.execute(); 
+       break;*/ 
+       case 2:String q1="insert into product values(?,?,?)"; 
+              PreparedStatement pmt1=con.prepareStatement(q1); 
+              pmt1.setInt(1,101); 
+ 
+              pmt1.setString(2,"abc"); 
+              pmt1.setInt(3,600); 
+              pmt1.executeUpdate(); 
+               
+              pmt1.setInt(1,102); 
+              pmt1.setString(2,"xyz"); 
+              pmt1.setInt(3,700); 
+              pmt1.executeUpdate(); 
+               
+              pmt1.setInt(1,103); 
+              pmt1.setString(2,"pqr"); 
+              pmt1.setInt(3,800); 
+              pmt1.executeUpdate(); 
+               
+              pmt1.setInt(1,104); 
+              pmt1.setString(2,"abcd"); 
+              pmt1.setInt(3,900); 
+              pmt1.executeUpdate(); 
+               
+              pmt1.setInt(1,105); 
+              pmt1.setString(2,"bcd"); 
+              pmt1.setInt(3,90); 
+              pmt1.executeUpdate();              
+       break; 
+       case 3:String q3="select * from product";  
+ 
+              PreparedStatement pmt2=con.prepareStatement(q3);  
+              ResultSet rs=pmt2.executeQuery();  
+              while(rs.next()) 
+              { 
+                System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getInt(3));    
+              } 
+       } 
+      }while(ch<4); 
+  }catch(Exception e) 
+  { 
+   System.out.println(e); 
+  } 
+ } 
+ 
+} 

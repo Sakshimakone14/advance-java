@@ -1,0 +1,21 @@
+package advance; 
+import java.util.*; 
+public class practical  
+{ 
+} 
+public static void main(String[] args)  
+{ 
+} 
+Hashtable h=new Hashtable(); 
+h.put("876543","Shri"); 
+h.put("98776543","Swami"); 
+h.put("906543","Samartha"); 
+System.out.println("Student details"); 
+Enumeration keys=h.keys(); 
+while(keys.hasMoreElements()) 
+{ 
+} 
+String mobile=(String) keys.nextElement(); 
+String name=(String) h.get(mobile); 
+System.out.println(mobile+"->"+name); 
+............................................................................................................................................................... 
